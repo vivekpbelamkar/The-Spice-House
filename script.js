@@ -5,9 +5,9 @@ const liveContact = /^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER);
 
 // Edit this list to change dishes, categories, descriptions and prices.
 const menu = [
- {name:"Butter Chicken",price:299,category:"Mains",diet:"Non-vegetarian",description:"Tandoor-grilled chicken in a silky tomato and butter gravy.",image:"images/butter-chicken.jpg"},
- {name:"Chicken Dum Biryani",price:249,category:"Rice & breads",diet:"Non-vegetarian",description:"Fragrant basmati, tender chicken and slow-cooked spices.",image:"images/biryani.jpg"},
- {name:"Paneer Tikka",price:229,category:"Starters",diet:"Vegetarian",description:"Charred paneer, peppers and onions with mint chutney.",image:"images/paneer.jpg"},
+ {name:"Butter Chicken",price:299,category:"Mains",diet:"Non-vegetarian",description:"Tandoor-grilled chicken in a silky tomato and butter gravy.",image:"butter-chicken.jpg"},
+ {name:"Chicken Dum Biryani",price:249,category:"Rice & breads",diet:"Non-vegetarian",description:"Fragrant basmati, tender chicken and slow-cooked spices.",image:"biryani.jpg"},
+ {name:"Paneer Tikka",price:229,category:"Starters",diet:"Vegetarian",description:"Charred paneer, peppers and onions with mint chutney.",image:"paneer.jpg"},
  {name:"Dal Makhani",price:219,category:"Mains",diet:"Vegetarian",description:"Black lentils simmered with cream and warm spices."},
  {name:"Garlic Naan",price:69,category:"Rice & breads",diet:"Vegetarian",description:"Fluffy tandoor bread brushed with garlic butter."},
  {name:"Gulab Jamun",price:99,category:"Desserts & drinks",diet:"Vegetarian",description:"Warm milk dumplings in cardamom-scented syrup."},
