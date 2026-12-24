@@ -8,11 +8,11 @@ const menu = [
  {name:"Butter Chicken",price:299,category:"Mains",diet:"Non-vegetarian",description:"Tandoor-grilled chicken in a silky tomato and butter gravy.",image:"butter-chicken.jpg"},
  {name:"Chicken Dum Biryani",price:249,category:"Rice & breads",diet:"Non-vegetarian",description:"Fragrant basmati, tender chicken and slow-cooked spices.",image:"biryani.jpg"},
  {name:"Paneer Tikka",price:229,category:"Starters",diet:"Vegetarian",description:"Charred paneer, peppers and onions with mint chutney.",image:"paneer.jpg"},
- {name:"Dal Makhani",price:219,category:"Mains",diet:"Vegetarian",description:"Black lentils simmered with cream and warm spices."},
- {name:"Garlic Naan",price:69,category:"Rice & breads",diet:"Vegetarian",description:"Fluffy tandoor bread brushed with garlic butter."},
- {name:"Gulab Jamun",price:99,category:"Desserts & drinks",diet:"Vegetarian",description:"Warm milk dumplings in cardamom-scented syrup."},
- {name:"Mango Lassi",price:119,category:"Desserts & drinks",diet:"Vegetarian",description:"Chilled mango and yoghurt, gently sweetened."},
- {name:"Onion Pakora",price:149,category:"Starters",diet:"Vegetarian",description:"Golden onion fritters with a tangy dipping chutney."}
+ {name:"Dal Makhani",price:219,category:"Mains",diet:"Vegetarian",description:"Black lentils simmered with cream and warm spices.",image:"dal-makhani.jpg"},
+ {name:"Garlic Naan",price:69,category:"Rice & breads",diet:"Vegetarian",description:"Fluffy tandoor bread brushed with garlic butter.",image:"garlic-naan.jpg"},
+ {name:"Gulab Jamun",price:99,category:"Desserts & drinks",diet:"Vegetarian",description:"Warm milk dumplings in cardamom-scented syrup.",image:"gulab-jamun.jpg"},
+ {name:"Mango Lassi",price:119,category:"Desserts & drinks",diet:"Vegetarian",description:"Chilled mango and yoghurt, gently sweetened.",image:"mango-lassi.jpg"},
+ {name:"Onion Pakora",price:149,category:"Starters",diet:"Vegetarian",description:"Golden onion fritters with a tangy dipping chutney.",image:"onion-pakora.jpg"}
 ];
 const filters=document.querySelector("#filters"), dishes=document.querySelector("#dishes");
 const categories=["All dishes",...new Set(menu.map(d=>d.category)),"Vegetarian"];
