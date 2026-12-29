@@ -60,10 +60,21 @@ function showMenu(category){
   const tag=document.createElement("span");tag.className="tag";tag.textContent=d.diet;
   const actions=document.createElement("div"); actions.className="dish-actions";
   const indicator=document.createElement("span");indicator.className="quantity-indicator";indicator.dataset.dish=d.name;
-  indicator.textContent=cart[d.name] ? cart[d.name]+" in cart" : "";
-  const add=document.createElement("button");add.type="button";add.className="button small";add.textContent="Add to cart";add.setAttribute("aria-label","Add "+d.name+" to cart");add.dataset.addDish=d.name;add.disabled=(cart[d.name]||0)>=MAX_QUANTITY;
+  indicator.textContent=cart[d.name] ? "In cart" : "";
+  const add=document.createElement("button");add.type="button";add.className="button small";add.textContent="Add to cart";add.setAttribute("aria-label","Add "+d.name+" to cart");add.dataset.addDish=d.name;add.hidden=!!cart[d.name];
   add.addEventListener("click",()=>changeQuantity(d.name,1));
-  actions.append(indicator,add);body.append(top,desc,tag,actions);item.append(body);dishes.append(item);
+  const controls=document.createElement("div");
+  controls.className="qty-controls";
+  controls.dataset.menuQuantity=d.name;
+  controls.setAttribute("role","group");
+  controls.setAttribute("aria-label",d.name+" quantity");
+  const minus=quantityButton(d,-1,"menu"), plus=quantityButton(d,1,"menu");
+  const value=document.createElement("span");
+  value.dataset.menuValue=d.name;
+  value.textContent=cart[d.name]||0;
+  controls.hidden=!cart[d.name];
+  controls.append(minus,value,plus);
+  actions.append(indicator,add,controls);body.append(top,desc,tag,actions);item.append(body);dishes.append(item);
  }
 }
 for(const cat of categories){const b=document.createElement("button");b.type="button";b.className="filter";b.textContent=cat;b.addEventListener("click",()=>showMenu(cat));filters.append(b);}
@@ -122,10 +133,14 @@ const previewOrder=document.querySelector("#preview-order");
 const whatsappOrder=document.querySelector("#whatsapp-order");
 const clearCart=document.querySelector("#clear-cart");
 
-function quantityButton(d,change){
+function quantityButton(d,change,location="cart"){
  const button=document.createElement("button");
  button.type="button";button.textContent=change===1?"+":"−";
- button.dataset.cartDish=d.name;button.dataset.cartChange=String(change);
+ if(location==="menu"){
+  button.dataset.menuDish=d.name;button.dataset.menuChange=String(change);
+ }else{
+  button.dataset.cartDish=d.name;button.dataset.cartChange=String(change);
+ }
  button.setAttribute("aria-label",(change===1?"Increase ":"Decrease ")+d.name+" quantity");
  button.disabled=change===1 && cart[d.name]>=MAX_QUANTITY;
  button.addEventListener("click",()=>changeQuantity(d.name,change));
@@ -135,6 +150,8 @@ function renderCart(){
  const active=document.activeElement;
  const focusDish=active?.dataset?.cartDish;
  const focusChange=active?.dataset?.cartChange;
+ const menuFocusDish=active?.dataset?.addDish || active?.dataset?.menuDish;
+ const menuFocusChange=active?.dataset?.menuChange || "1";
  cartItems.replaceChildren();
  for(const d of menu){
   const quantity=cart[d.name]||0;
@@ -154,8 +171,22 @@ function renderCart(){
  }
  const count=countItems(),total=totalPrice();
  document.querySelectorAll("[data-cart-count]").forEach(el=>{el.textContent=count;});
- document.querySelectorAll(".quantity-indicator").forEach(el=>{const q=cart[el.dataset.dish]||0;el.textContent=q?q+" in cart":"";});
- document.querySelectorAll("[data-add-dish]").forEach(el=>{el.disabled=(cart[el.dataset.addDish]||0)>=MAX_QUANTITY;});
+ document.querySelectorAll(".quantity-indicator").forEach(el=>{el.textContent=cart[el.dataset.dish]?"In cart":"";});
+ document.querySelectorAll("[data-add-dish]").forEach(el=>{el.hidden=!!cart[el.dataset.addDish];});
+ document.querySelectorAll("[data-menu-quantity]").forEach(el=>{el.hidden=!cart[el.dataset.menuQuantity];});
+ document.querySelectorAll("[data-menu-value]").forEach(el=>{el.textContent=cart[el.dataset.menuValue]||0;});
+ document.querySelectorAll("[data-menu-dish]").forEach(el=>{
+  const q=cart[el.dataset.menuDish]||0;
+  el.disabled=el.dataset.menuChange==="1" ? q>=MAX_QUANTITY : q===0;
+ });
+ if(menuFocusDish){
+  const buttons=[...dishes.querySelectorAll("[data-add-dish],[data-menu-dish]")];
+  const target=cart[menuFocusDish]
+   ? buttons.find(b=>b.dataset.menuDish===menuFocusDish && b.dataset.menuChange===menuFocusChange&&!b.disabled)
+     || buttons.find(b=>b.dataset.menuDish===menuFocusDish&&!b.disabled)
+   : buttons.find(b=>b.dataset.addDish===menuFocusDish);
+  if(target && target!==active)target.focus({preventScroll:true});
+ }
  document.querySelector("#cart-empty").hidden=count>0;
  clearCart.hidden=count===0;
  document.querySelector("#cart-strip").hidden=count===0;
